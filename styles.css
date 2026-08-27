@@ -1,0 +1,278 @@
+:root {
+    --bg-color: #050510;
+    --primary-color: #00f0ff;
+    --secondary-color: #ff003c;
+    --text-main: #ffffff;
+    --text-muted: #a0a0b0;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background Animation */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    background: radial-gradient(circle at 50% 50%, #1a1a3a 0%, #050510 100%);
+    overflow: hidden;
+}
+
+.background-animation::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(0, 240, 255, 0.1) 120deg, transparent 240deg);
+    animation: rotateBg 20s linear infinite;
+}
+
+@keyframes rotateBg {
+    100% { transform: rotate(360deg); }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    margin-top: 5rem;
+    margin-bottom: 5rem;
+}
+
+.glitch-text {
+    font-size: 4rem;
+    font-weight: 800;
+    position: relative;
+    display: inline-block;
+    color: var(--text-main);
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+/* Cyber Button */
+.cyber-btn {
+    display: inline-block;
+    position: relative;
+    padding: 20px 40px;
+    background: linear-gradient(45deg, transparent 5%, var(--primary-color) 5%);
+    color: #000;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    box-shadow: 6px 0px 0px #00e6f2;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.cyber-btn:hover {
+    background: linear-gradient(45deg, transparent 5%, #00e6f2 5%);
+    box-shadow: 6px 0px 0px var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.cyber-btn:active {
+    transform: translateY(2px);
+    box-shadow: 2px 0px 0px var(--secondary-color);
+}
+
+/* Projects Section */
+.projects-section {
+    width: 100%;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--text-main), var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    width: 100%;
+}
+
+/* Mobile responsive for cards */
+@media (max-width: 768px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr); /* User wants 2 columns on mobile: "mobile versiyada 2 qatordan tushsin cardlar" */
+        gap: 1rem;
+    }
+    
+    .glitch-text {
+        font-size: 2.5rem;
+    }
+    
+    .cyber-btn {
+        padding: 15px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .card-content h3 {
+        font-size: 1.1rem !important;
+    }
+    
+    .card-content p {
+        font-size: 0.8rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* If 2 columns is too squished on very small phones, we keep it as they requested but maybe adjust text sizes */
+    .cyber-btn {
+        padding: 12px 15px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Card Styling */
+.project-card {
+    text-decoration: none;
+    display: block;
+    perspective: 1000px;
+}
+
+.card-inner {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    transition: transform 0.5s ease, box-shadow 0.5s ease, border-color 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover .card-inner {
+    transform: translateY(-10px) rotateX(2deg) rotateY(2deg);
+    box-shadow: 0 20px 40px rgba(0, 240, 255, 0.15);
+    border-color: rgba(0, 240, 255, 0.4);
+}
+
+/* Iframe Thumbnail Trick */
+.iframe-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 Aspect Ratio */
+    overflow: hidden;
+    border-bottom: 1px solid var(--card-border);
+    background: #111;
+}
+
+.iframe-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 400%; /* Scale up to render full desktop view */
+    height: 400%;
+    transform: scale(0.25); /* Scale down to fit as thumbnail */
+    transform-origin: top left;
+    border: none;
+    pointer-events: none; /* Prevent interaction */
+}
+
+/* Overlay to completely block iframe interactions and add a nice tint */
+.iframe-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(5,5,16,0.1), rgba(5,5,16,0.6));
+    z-index: 2;
+    transition: background 0.3s ease;
+}
+
+.project-card:hover .iframe-overlay {
+    background: linear-gradient(to bottom, rgba(0,240,255,0.05), rgba(5,5,16,0.3));
+}
+
+.card-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-content h3 {
+    color: var(--text-main);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.visit-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover .visit-link {
+    transform: translateX(5px);
+}
+
+footer {
+    margin-top: auto;
+    padding: 3rem 0 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
